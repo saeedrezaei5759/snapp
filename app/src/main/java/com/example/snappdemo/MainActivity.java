@@ -8,6 +8,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.ImageView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -128,8 +129,8 @@ public class MainActivity extends Activity {
         content.addView(services, size(-1, 58));
 
         String[][] items = {
-            {"🚕","خودرو"}, {"📦","ارسال بسته"}, {"🛵","پیک"}, {"🛒","سوپرمارکت"},
-            {"🍔","غذا"}, {"🚌","بلیط"}, {"🏨","هتل"}, {"⋯","همه"}
+            {"ic_taxi","خودرو"}, {"ic_parcel","ارسال بسته"}, {"ic_bike","پیک"}, {"ic_market","سوپرمارکت"},
+            {"ic_food","غذا"}, {"ic_flight","بلیط"}, {"ic_hotel","هتل"}, {"ic_van","وانت"}
         };
         gridItems(items);
 
@@ -140,9 +141,9 @@ public class MainActivity extends Activity {
     private void servicesPage() {
         heading("سرویس‌ها", "سرویس موردنظرت را انتخاب کن");
         String[][] items = {
-            {"🚕","تاکسی اینترنتی"}, {"🛵","پیک موتوری"}, {"📦","ارسال بسته"},
-            {"🍔","اسنپ‌فود"}, {"🛒","سوپرمارکت"}, {"✈️","بلیط سفر"},
-            {"🏨","رزرو هتل"}, {"🚚","درخواست وانت"}
+            {"ic_taxi","تاکسی اینترنتی"}, {"ic_bike","پیک موتوری"}, {"ic_parcel","ارسال بسته"},
+            {"ic_food","اسنپ‌فود"}, {"ic_market","سوپرمارکت"}, {"ic_flight","بلیط سفر"},
+            {"ic_hotel","رزرو هتل"}, {"ic_van","درخواست وانت"}
         };
         gridItems(items);
     }
@@ -156,9 +157,12 @@ public class MainActivity extends Activity {
                 LinearLayout tile = column();
                 tile.setGravity(Gravity.CENTER);
                 tile.setBackground(bg(Color.rgb(247,248,249), 14));
-                TextView icon = label(items[j][0], 30, ink, false);
-                icon.setGravity(Gravity.CENTER);
-                tile.addView(icon, size(-1, 54));
+                ImageView icon = new ImageView(this);
+                int imageId = getResources().getIdentifier(items[j][0], "drawable", getPackageName());
+                if (imageId != 0) icon.setImageResource(imageId);
+                icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                icon.setPadding(dp(13), dp(5), dp(13), dp(2));
+                tile.addView(icon, size(-1, 62));
                 TextView title = label(name, 14, ink, true);
                 title.setGravity(Gravity.CENTER);
                 tile.addView(title, size(-1, 34));
@@ -178,9 +182,10 @@ public class MainActivity extends Activity {
         profile.setPadding(dp(12), dp(12), dp(12), dp(12));
         profile.setBackground(bg(Color.rgb(247,248,249), 16));
 
-        TextView avatar = label("👤", 30, muted, false);
-        avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(bg(Color.WHITE, 40));
+        ImageView avatar = new ImageView(this);
+        int avatarId = getResources().getIdentifier("ic_avatar", "drawable", getPackageName());
+        if (avatarId != 0) avatar.setImageResource(avatarId);
+        avatar.setScaleType(ImageView.ScaleType.FIT_CENTER);
         profile.addView(avatar, size(58,58));
 
         LinearLayout info = column();
@@ -199,7 +204,7 @@ public class MainActivity extends Activity {
         sectionTitle("دسترسی سریع");
         quickRow("🛒", "سفارش‌ها", "✉️", "پیام‌ها", "☎️", "پشتیبانی");
         sectionTitle("حساب کاربری");
-        menu("🏅", "اسنپ‌کلاب", "۳۷۸۷ امتیاز");
+        menu("★", "اسنپ‌کلاب", "۳۷۸۷ امتیاز");
         menu("👥", "دعوت از دوستان", "");
         menu("⚙️", "تنظیمات", "");
         menu("ⓘ", "راهنمای اسنپ", "");
