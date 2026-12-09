@@ -2,6 +2,8 @@
     <application
         android:allowBackup="false"
         android:label="Snapp"
+        android:icon="@drawable/ic_snapp"
+        android:roundIcon="@drawable/ic_snapp"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
